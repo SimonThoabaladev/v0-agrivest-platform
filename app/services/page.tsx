@@ -7,6 +7,7 @@ import { auth } from '@/lib/auth'
 import { headers } from 'next/headers'
 import { requireAuth } from '@/lib/auth-guard'
 import Link from 'next/link'
+import { ReadMore } from '@/components/read-more'
 import { 
   Briefcase, 
   Leaf, 
@@ -163,7 +164,7 @@ export default async function ServicesPage() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+                    <ReadMore text={service.description} lines={3} />
                     <div className="mt-4 pt-4 border-t border-border">
                       <span className={`inline-block px-3 py-1 rounded-full text-xs font-medium capitalize ${categoryColors[service.category] || categoryColors.default}`}>
                         {service.category}

@@ -1,6 +1,4 @@
 import { getNews } from "@/app/actions/public"
-import Image from "next/image"
-import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Header } from "@/components/header"
@@ -9,7 +7,8 @@ import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { requireAuth } from "@/lib/auth-guard"
 import Link from "next/link"
-import { Calendar, User, Plus, Newspaper } from "lucide-react"
+import { Plus, Newspaper } from "lucide-react"
+import { NewsArticleCard } from "@/components/news-article-card"
 
 export const dynamic = 'force-dynamic'
 
@@ -75,44 +74,7 @@ export default async function NewsPage() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {articles.map((article) => (
-                  <Card key={article.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-                    {article.image && (
-                      <div className="relative h-48">
-                        <Image
-                          src={article.image}
-                          alt={article.title}
-                          fill
-                          className="object-cover"
-                        />
-                        <Badge className="absolute top-2 right-2 bg-secondary text-secondary-foreground">
-                          {article.category}
-                        </Badge>
-                      </div>
-                    )}
-                    <CardContent className="p-6">
-                      <h3 className="font-semibold text-lg text-foreground mb-2 line-clamp-2">
-                        {article.title}
-                      </h3>
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">
-                        {article.excerpt}
-                      </p>
-                      
-                      <div className="flex items-center gap-4 text-xs text-muted-foreground mb-4">
-                        <div className="flex items-center gap-1">
-                          <User className="h-3 w-3" />
-                          <span>{article.author}</span>
-                        </div>
-                        <div className="flex items-center gap-1">
-                          <Calendar className="h-3 w-3" />
-                          <span>{new Date(article.createdAt).toLocaleDateString()}</span>
-                        </div>
-                      </div>
-                      
-                      <button className="w-full py-2 border border-primary text-primary rounded-md hover:bg-primary hover:text-primary-foreground transition-colors text-sm font-medium">
-                        Read More
-                      </button>
-                    </CardContent>
-                  </Card>
+                  <NewsArticleCard key={article.id} article={article} />
                 ))}
               </div>
             )}

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { expressInterest } from '@/app/actions/user'
 import { MapPin, DollarSign, Clock, TrendingUp, Loader2, Briefcase, Plus } from 'lucide-react'
 import Link from 'next/link'
+import { ReadMore } from '@/components/read-more'
 
 type Investment = {
   id: number
@@ -84,9 +85,7 @@ export function InvestmentsList({ investments, isAdmin = false }: { investments:
               <CardTitle className="text-lg text-foreground">{investment.title}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-sm text-muted-foreground line-clamp-3">
-                {investment.description}
-              </p>
+          <ReadMore text={investment.description} lines={3} />
               
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-sm">

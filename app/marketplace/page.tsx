@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Plus } from "lucide-react"
 import Link from "next/link"
 import { BuyButton } from "@/components/buy-button"
+import { ReadMore } from "@/components/read-more"
 import { auth } from "@/lib/auth"
 import { headers } from "next/headers"
 import { db } from "@/lib/db"
@@ -106,7 +107,7 @@ export default async function MarketplacePage() {
                     </div>
                     <CardContent className="p-4">
                       <h3 className="font-semibold text-foreground mb-1 line-clamp-1">{product.name}</h3>
-                      <p className="text-sm text-muted-foreground mb-2 line-clamp-2">{product.description}</p>
+                      <ReadMore text={product.description} lines={2} className="mb-2" />
                       <div className="flex items-center justify-between">
                         <span className="text-lg font-bold text-primary">
                           M{Number(product.price).toFixed(2)}
