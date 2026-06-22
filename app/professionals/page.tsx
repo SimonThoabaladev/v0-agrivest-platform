@@ -9,6 +9,7 @@ import { headers } from "next/headers"
 import { requireAuth } from "@/lib/auth-guard"
 import Link from "next/link"
 import { Mail, Phone, Plus, Users } from "lucide-react"
+import { ReadMore } from "@/components/read-more"
 
 export const dynamic = 'force-dynamic'
 
@@ -88,7 +89,7 @@ export default async function ProfessionalsPage() {
                           {professional.specialization}
                         </Badge>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-4 line-clamp-3">{professional.bio}</p>
+                      <ReadMore text={professional.bio} lines={3} className="mb-4" />
                       
                       {professional.rate && (
                         <p className="text-sm font-semibold text-foreground mb-4">
